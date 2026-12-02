@@ -29,7 +29,7 @@ Pendiente: confirmar al menos dos en la página.
 | # | Hallazgo | Criterio WCAG 2.2 | Cómo se encontró | ¿Lighthouse? |
 |---|---|---|---|---|
 | T1 | Al recorrer con Tab no se ve en qué elemento está el foco. La hoja de estilos lo apaga para toda la página: `*:focus{outline:none}` (estilos.css, línea 4) | 2.4.7 Foco visible (AA) | Recorrido con Tab y Shift+Tab, confirmado en el código | No |
-| T2 | «Comprar ahora» es un `<div>` con `onclick`, no un botón: no recibe el foco con Tab ni se activa con Enter | 2.1.1 Teclado (A) | Código: `<div class="btn btn-secundario" onclick=...>`; a confirmar en el recorrido | No |
+| T2 | «Comprar ahora» es un `<div>` con `onclick`, no un botón: no recibe el foco con Tab ni se activa con Enter | 2.1.1 Teclado (A) | Recorrido con teclado: desde «Agregar al carrito», Tab salta directo al campo de email. Código: `<div class="btn btn-secundario" onclick=...>` | No |
 | T4 | El campo de email del newsletter avisa el error solo con un borde rojo: no hay texto que diga qué está mal ni `aria-invalid`, así que un lector de pantalla o alguien que no distingue el rojo no se entera. Además, el campo no tiene etiqueta, solo el texto de ejemplo «Tu email» | 1.4.1 Uso del color (A), 3.3.1 Identificación de errores (A), 3.3.2 Etiquetas (A) | Recorrido con teclado: el borde queda rojo después de pasar por el campo. Código: clase `invalido` = `border:2px solid #DC2626`, sin mensaje | No |
 | T3 | «Agregar al carrito» sí funciona con Enter y con la barra espaciadora | (cumple) | Recorrido con teclado | n/a |
 
