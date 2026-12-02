@@ -88,7 +88,7 @@ GROUP BY estado;
 
 Impacto: en los 15 pedidos pagados se descontaron **$7.875 de más**. El pedido cancelado no implicó un cobro.
 
-## Defecto cargado en Qase
+## Defecto cargado en Qase: D-5 (proyecto MINIMODA)
 
 **Defect title:** MODA15 descuenta también sobre el envío en la versión 2.4.0 (16 pedidos, $525 de más cada uno)
 
