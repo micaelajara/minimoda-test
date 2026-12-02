@@ -21,7 +21,7 @@ Pendiente: confirmar al menos dos en la página.
 |---|---|---|---|---|
 | V1 | En v2, con menos de 600 px, el botón «Agregar al carrito» desaparece. Cambio NO pedido (el ticket MM-217 solo pedía el banner «Envío gratis», ver notas-v2.md) | visual / regresión | comparacion-v1-v2-375px.png | No |
 | V2 | En 375 px la tabla de talles mide 636 px y obliga a desplazarse de costado (v1 y v2). Con zoom 200 % sobresale 4 px | 1.4.10 Reflow (AA) | v1-375px.png, v1-zoom200.png | No |
-| V3 | El banner de cookies tapa el precio y los talles en 375 px | 2.4.11 (AA), a confirmar con teclado | v1-375px.png | No |
+| V3 | El banner de cookies tapa el precio y los talles en 375 px | 2.4.11 (AA), confirmado con teclado (T5) | v1-375px.png | No |
 | V4 | El banner superior corta el texto: «…en toda la colección de» | visual, a confirmar | v1-375px.png | No |
 
 ## Reto 2 · Teclado (v1), recorrido manual de Micaela el 01/12/2026
@@ -31,6 +31,7 @@ Pendiente: confirmar al menos dos en la página.
 | T1 | Al recorrer con Tab no se ve en qué elemento está el foco. La hoja de estilos lo apaga para toda la página: `*:focus{outline:none}` (estilos.css, línea 4) | 2.4.7 Foco visible (AA) | Recorrido con Tab y Shift+Tab, confirmado en el código | No |
 | T2 | «Comprar ahora» es un `<div>` con `onclick`, no un botón: no recibe el foco con Tab ni se activa con Enter | 2.1.1 Teclado (A) | Recorrido con teclado: desde «Agregar al carrito», Tab salta directo al campo de email. Código: `<div class="btn btn-secundario" onclick=...>` | No |
 | T4 | El campo de email del newsletter avisa el error solo con un borde rojo: no hay texto que diga qué está mal ni `aria-invalid`, así que un lector de pantalla o alguien que no distingue el rojo no se entera. Además, el campo no tiene etiqueta, solo el texto de ejemplo «Tu email» | 1.4.1 Uso del color (A), 3.3.1 Identificación de errores (A), 3.3.2 Etiquetas (A) | Recorrido con teclado: el borde queda rojo después de pasar por el campo. Código: clase `invalido` = `border:2px solid #DC2626`, sin mensaje | No |
+| T5 | Al llegar con Tab al newsletter (campo de email y «Suscribirme»), el banner de cookies, fijo abajo, los tapa: el foco queda debajo del banner. Confirma V3 | 2.4.11 Foco no oculto (AA) | Recorrido con teclado | No |
 | T3 | «Agregar al carrito» sí funciona con Enter y con la barra espaciadora | (cumple) | Recorrido con teclado | n/a |
 
 ## Pendiente
