@@ -24,7 +24,15 @@ Pendiente: confirmar al menos dos en la página.
 | V3 | El banner de cookies tapa el precio y los talles en 375 px | 2.4.11 (AA), a confirmar con teclado | v1-375px.png | No |
 | V4 | El banner superior corta el texto: «…en toda la colección de» | visual, a confirmar | v1-375px.png | No |
 
+## Reto 2 · Teclado (v1), recorrido manual de Micaela el 01/12/2026
+
+| # | Hallazgo | Criterio WCAG 2.2 | Cómo se encontró | ¿Lighthouse? |
+|---|---|---|---|---|
+| T1 | Al recorrer con Tab no se ve en qué elemento está el foco. La hoja de estilos lo apaga para toda la página: `*:focus{outline:none}` (estilos.css, línea 4) | 2.4.7 Foco visible (AA) | Recorrido con Tab y Shift+Tab, confirmado en el código | No |
+| T2 | «Comprar ahora» es un `<div>` con `onclick`, no un botón: no recibe el foco con Tab ni se activa con Enter | 2.1.1 Teclado (A) | Código: `<div class="btn btn-secundario" onclick=...>`; a confirmar en el recorrido | No |
+| T3 | «Agregar al carrito» sí funciona con Enter y con la barra espaciadora | (cumple) | Recorrido con teclado | n/a |
+
 ## Pendiente
 
-- Reto 2 (teclado) y reto 3 (lector de pantalla: Orca en Linux con Super+Alt+S, o F12 › Elements › Accessibility): los hace Micaela.
+- Reto 3 (lector de pantalla: Orca en Linux con Super+Alt+S, o F12 › Elements › Accessibility): los hace Micaela.
 - Reto 5: tabla final + 3 issues en micaelajara/minimoda-test (2 accesibilidad, 1 visual) con etiquetas `accesibilidad` y `visual`.
