@@ -1,4 +1,29 @@
-# Clase 7 · Hallazgos hasta ahora (en curso)
+# Clase 7 · Accesibilidad, visual y responsive en MiniModa
+
+Páginas: v1 https://simonethg.github.io/minimoda-test/practicas/clase-07/kit/ y v2 `index-v2.html`. Retos hechos entre el 20/11 y el 01/12/2026. Criterios: WCAG 2.2.
+
+## Tabla final de hallazgos
+
+| # | Hallazgo | Criterio WCAG | Cómo se encontró | ¿Lo detectó Lighthouse? | Issue |
+|---|---|---|---|---|---|
+| 1 | No se ve dónde está el foco en ningún elemento (`*:focus{outline:none}` en estilos.css) | 2.4.7 Foco visible (AA) | Recorrido con Tab | No | ISSUE_FOCO |
+| 2 | «Comprar ahora» es un `<div>` con `onclick`: Tab lo saltea y no se activa con Enter | 2.1.1 Teclado (A) | Recorrido con Tab | No | ISSUE_COMPRAR |
+| 3 | En v2, con menos de 600 px, desaparece «Agregar al carrito» (cambio no pedido en MM-217) | visual / regresión | Comparar v1 y v2 en 375 px | No | ISSUE_VISUAL |
+| 4 | El banner de cookies tapa el newsletter cuando llega el foco (y en 375 px tapa precio y talles) | 2.4.11 Foco no oculto (AA) | Recorrido con Tab + captura en 375 px | No | |
+| 5 | Error del email marcado solo con borde rojo, sin texto; el campo no tiene etiqueta visible (solo placeholder) | 1.4.1 (A), 3.3.1 (A), 3.3.2 (A) | Recorrido con teclado + árbol de accesibilidad | No | |
+| 6 | En 375 px la tabla de talles mide 636 px y obliga a desplazarse de costado | 1.4.10 Reflow (AA) | Vista celular y zoom 200 % | No | |
+| 7 | Botón del carrito sin nombre: el lector solo dice «botón» | 4.1.2 (A) | Lighthouse + árbol de accesibilidad | Sí | |
+| 8 | «Agregar al carrito» se lee como «btn-primary» | 2.5.3 Etiqueta en el nombre (A) | Lighthouse + árbol de accesibilidad | Sí | |
+| 9 | Precio de oferta con contraste 2,84:1 | 1.4.3 (AA) | Lighthouse | Sí | |
+| 10 | `<html>` sin `lang` | 3.1.1 (A) | Lighthouse | Sí | |
+| 11 | Foto principal sin `alt` | 1.1.1 (A) | Lighthouse | Sí | |
+| 12 | Botones de talle de 18×18 px | 2.5.8 (AA) | Lighthouse | Sí | |
+
+**Conclusión:** Lighthouse dio 70/100 y encontró 6 problemas. El recorrido manual (teclado, árbol de accesibilidad, celular y comparación de versiones) encontró 6 más que la herramienta no ve, entre ellos los dos que impiden comprar: sin mouse no se sabe dónde está el foco y «Comprar ahora» no se puede usar, y en celular la v2 deja la ficha sin «Agregar al carrito». La herramienta automática es el piso, no el techo.
+
+---
+
+# Detalle por reto
 
 Página: https://simonethg.github.io/minimoda-test/practicas/clase-07/kit/ (v1) e index-v2.html (v2). Fecha: 20/11/2026.
 
@@ -43,7 +68,3 @@ Orca está instalado pero el atajo Super+Alt+S no está activo, así que se usó
 | S1 | Ícono del carrito | `""` (vacío), Role: button | El lector solo dice «botón». Confirma L1. Evidencia: evidencias/lector-carrito-sin-nombre.png | 4.1.2 (A) | Sí (L1) |
 | S2 | Agregar al carrito | `btn-primary` | El nombre leído no coincide con el texto visible. Confirma L6 | 2.5.3 (A) | Sí (L6) |
 | S3 | Campo de email | `Tu email` | El nombre sale del placeholder, no de una etiqueta. El lector lo anuncia, pero la etiqueta visible desaparece al escribir. Matiza T4: lo de 3.3.2 es por falta de etiqueta visible persistente | 3.3.2 (A) | No |
-
-## Pendiente
-
-- Reto 5: tabla final + 3 issues en micaelajara/minimoda-test (2 accesibilidad, 1 visual) con etiquetas `accesibilidad` y `visual`.
