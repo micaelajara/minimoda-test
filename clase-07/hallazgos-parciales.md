@@ -34,7 +34,16 @@ Pendiente: confirmar al menos dos en la página.
 | T5 | Al llegar con Tab al newsletter (campo de email y «Suscribirme»), el banner de cookies, fijo abajo, los tapa: el foco queda debajo del banner. Confirma V3 | 2.4.11 Foco no oculto (AA) | Recorrido con teclado | No |
 | T3 | «Agregar al carrito» sí funciona con Enter y con la barra espaciadora | (cumple) | Recorrido con teclado | n/a |
 
+## Reto 3 · Lector de pantalla (v1), con Chrome DevTools › Accessibility, 01/12/2026
+
+Orca está instalado pero el atajo Super+Alt+S no está activo, así que se usó el árbol de accesibilidad de Chrome (lo que recibe el lector de pantalla).
+
+| # | Elemento | Name que lee el lector | Hallazgo | Criterio | ¿Lighthouse? |
+|---|---|---|---|---|---|
+| S1 | Ícono del carrito | `""` (vacío), Role: button | El lector solo dice «botón». Confirma L1. Evidencia: evidencias/lector-carrito-sin-nombre.png | 4.1.2 (A) | Sí (L1) |
+| S2 | Agregar al carrito | `btn-primary` | El nombre leído no coincide con el texto visible. Confirma L6 | 2.5.3 (A) | Sí (L6) |
+| S3 | Campo de email | `Tu email` | El nombre sale del placeholder, no de una etiqueta. El lector lo anuncia, pero la etiqueta visible desaparece al escribir. Matiza T4: lo de 3.3.2 es por falta de etiqueta visible persistente | 3.3.2 (A) | No |
+
 ## Pendiente
 
-- Reto 3 (lector de pantalla: Orca en Linux con Super+Alt+S, o F12 › Elements › Accessibility): los hace Micaela.
 - Reto 5: tabla final + 3 issues en micaelajara/minimoda-test (2 accesibilidad, 1 visual) con etiquetas `accesibilidad` y `visual`.
