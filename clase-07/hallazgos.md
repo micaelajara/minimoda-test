@@ -6,9 +6,9 @@ Páginas: v1 https://simonethg.github.io/minimoda-test/practicas/clase-07/kit/ y
 
 | # | Hallazgo | Criterio WCAG | Cómo se encontró | ¿Lo detectó Lighthouse? | Issue |
 |---|---|---|---|---|---|
-| 1 | No se ve dónde está el foco en ningún elemento (`*:focus{outline:none}` en estilos.css) | 2.4.7 Foco visible (AA) | Recorrido con Tab | No | ISSUE_FOCO |
-| 2 | «Comprar ahora» es un `<div>` con `onclick`: Tab lo saltea y no se activa con Enter | 2.1.1 Teclado (A) | Recorrido con Tab | No | ISSUE_COMPRAR |
-| 3 | En v2, con menos de 600 px, desaparece «Agregar al carrito» (cambio no pedido en MM-217) | visual / regresión | Comparar v1 y v2 en 375 px | No | ISSUE_VISUAL |
+| 1 | No se ve dónde está el foco en ningún elemento (`*:focus{outline:none}` en estilos.css) | 2.4.7 Foco visible (AA) | Recorrido con Tab | No | [#7](https://github.com/micaelajara/minimoda-test/issues/7) |
+| 2 | «Comprar ahora» es un `<div>` con `onclick`: Tab lo saltea y no se activa con Enter | 2.1.1 Teclado (A) | Recorrido con Tab | No | [#8](https://github.com/micaelajara/minimoda-test/issues/8) |
+| 3 | En v2, con menos de 600 px, desaparece «Agregar al carrito» (cambio no pedido en MM-217) | visual / regresión | Comparar v1 y v2 en 375 px | No | [#9](https://github.com/micaelajara/minimoda-test/issues/9) |
 | 4 | El banner de cookies tapa el newsletter cuando llega el foco (y en 375 px tapa precio y talles) | 2.4.11 Foco no oculto (AA) | Recorrido con Tab + captura en 375 px | No | |
 | 5 | Error del email marcado solo con borde rojo, sin texto; el campo no tiene etiqueta visible (solo placeholder) | 1.4.1 (A), 3.3.1 (A), 3.3.2 (A) | Recorrido con teclado + árbol de accesibilidad | No | |
 | 6 | En 375 px la tabla de talles mide 636 px y obliga a desplazarse de costado | 1.4.10 Reflow (AA) | Vista celular y zoom 200 % | No | |
