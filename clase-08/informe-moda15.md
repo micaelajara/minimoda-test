@@ -10,6 +10,7 @@ Entorno: página de práctica de MiniModa, dataset v1 (https://simonethg.github.
 | **Regla (oráculo)** | Regla 1: el descuento del cupón es un porcentaje del subtotal. El envío no tiene descuento. MODA15 = 15 %. |
 | **Hipótesis A** | El error depende del canal (la app calcula mal). |
 | **Hipótesis B** | La versión 2.4.0 aplica el 15 % sobre subtotal + envío. |
+| **Impacto** | 15 pedidos pagados con $7.875 descontados de más (más 1 pedido cancelado con $525). |
 | **Consultas** | 2A (pedidos con descuento distinto al esperado), 2B (errores por versión, canal y envío) y 2C (impacto). Ver abajo. |
 | **Resultado** | 16 pedidos con MODA15 tienen el descuento mal. La diferencia es siempre $525, que es el 15 % de los $3.500 de envío. Fallan todos los pedidos de la versión 2.4.0 con envío (11 de 11 en app, 5 de 5 en web) y ninguno de la 2.3.1 ni de la 2.4.0 sin envío. |
 | **Conclusión** | Se cae la hipótesis A: la web también falla. Queda en pie la B: en la 2.4.0, MODA15 descuenta sobre subtotal + envío. |
@@ -80,10 +81,73 @@ WHERE cupon = 'MODA15'
 GROUP BY estado;
 ```
 
-Resultado: PENDIENTE de correr en la página.
+| estado | pedidos | descontado_de_mas |
+|---|---|---|
+| cancelado | 1 | 525 |
+| pagado | 15 | 7875 |
+
+Impacto: en los 15 pedidos pagados se descontaron **$7.875 de más**. El pedido cancelado no implicó un cobro.
+
+## Defecto cargado en Qase
+
+**Defect title:** MODA15 descuenta también sobre el envío en la versión 2.4.0 (16 pedidos, $525 de más cada uno)
+
+**Severity:** Major. No bloquea la compra, pero cobra de menos en todos los pedidos de la 2.4.0 con envío y cupón MODA15.
+
+**Actual result:** ver el texto en la sección «Texto para Qase» de abajo.
 
 ## Falta confirmar con el equipo
 
 - Si el cálculo cambió en la 2.4.0 y en qué parte del código.
 - Si otros cupones (CYBER20, BIENVENIDA10) tienen el mismo problema en la 2.4.0. No se consultó.
 - Si se va a compensar a Finanzas o corregir los pedidos ya cobrados.
+
+## Texto para Qase (campo Actual result)
+
+```
+Entorno: página de práctica de MiniModa, dataset v1.
+Requisito (regla 1): el descuento del cupón es un porcentaje del subtotal. El envío no tiene descuento. MODA15 = 15 %.
+
+Pasos para reproducir:
+1. Abrir https://simonethg.github.io/minimoda-test/practicas/clase-08/kit/
+2. Pegar la consulta 2A en el cuadro SQL.
+3. Tocar «Ejecutar».
+
+Resultado esperado: 0 filas (todo descuento de MODA15 = 15 % del subtotal).
+Resultado obtenido: 16 filas. En los 16 pedidos el descuento es $525 mayor al esperado. 525 = 15 % de $3.500, el costo del envío.
+
+Evidencia:
+-- 2A · descuento guardado contra la regla → 16 filas, diferencia = 525 en todas
+SELECT id, canal, version, subtotal, envio, descuento,
+  ROUND(subtotal * 0.15) AS esperado,
+  descuento - ROUND(subtotal * 0.15) AS diferencia
+FROM pedidos
+WHERE cupon = 'MODA15' AND descuento <> ROUND(subtotal * 0.15);
+
+Ejemplo: pedido 1074 · web · 2.4.0 · subtotal 38000 · envío 3500 · descuento 6225 · esperado 5700 · diferencia 525
+
+-- 2B · errores por versión, canal y envío
+SELECT version, canal, envio > 0 AS con_envio, COUNT(*) AS pedidos,
+  SUM(descuento <> ROUND(subtotal * 0.15)) AS con_error
+FROM pedidos WHERE cupon = 'MODA15'
+GROUP BY version, canal, con_envio;
+
+version 2.4.0 · app · con envío → 11 de 11 con error
+version 2.4.0 · web · con envío → 5 de 5 con error
+version 2.4.0 sin envío → 0 con error (10 pedidos)
+version 2.3.1 (con y sin envío) → 0 con error (18 pedidos)
+
+-- 2C · impacto por estado
+SELECT estado, COUNT(*) AS pedidos,
+  SUM(descuento - ROUND(subtotal * 0.15)) AS descontado_de_mas
+FROM pedidos
+WHERE cupon = 'MODA15' AND descuento <> ROUND(subtotal * 0.15)
+GROUP BY estado;
+
+pagado → 15 pedidos, $7.875 de más · cancelado → 1 pedido, $525
+
+Lo que prueba la evidencia: el error pasa solo en la versión 2.4.0 y solo cuando hay envío, en web y en app por igual. Se descartó que dependa del canal.
+Hipótesis (no probada): en la 2.4.0 el 15 % se calcula sobre subtotal + envío.
+Falta confirmar con el equipo: en qué parte del código cambió el cálculo en la 2.4.0; si otros cupones (CYBER20, BIENVENIDA10) tienen el mismo problema (no se consultó); si se va a corregir o compensar lo ya cobrado.
+Prioridad sugerida: alta. Afecta a todos los pedidos nuevos con envío mientras siga la 2.4.0. En Qase Free no hay campo de prioridad, por eso va en este texto.
+```
